@@ -1,0 +1,55 @@
+name: Publish extension
+
+# Publishes the browser extension to GitHub Packages (npm) and attaches the
+# zip to the GitHub release. Runs when a release is published, or by hand.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    name: Package and publish
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: extension } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@4ttth'
+
+      - name: Read version
+        id: v
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          manifest=$(node -p 'require("./manifest.json").version')
+          [ "$version" = "$manifest" ] || { echo "manifest.json ($manifest) and package.json ($version) disagree"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build the zip
+        run: |
+          mkdir -p dist
+          zip -j "dist/flag-control-hub-extension-${{ steps.v.outputs.version }}.zip" manifest.json background.js content.js hook.js popup.html popup.js
+
+      - name: Publish to GitHub Packages
+        run: |
+          if npm view "@4ttth/flag-control-hub-extension@${{ steps.v.outputs.version }}" version >/dev/null 2>&1; then
+            echo "Version ${{ steps.v.outputs.version }} is already published; bump extension/package.json and manifest.json to publish again."
+          else
+            npm publish
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Attach the zip to the release
+        if: github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" "dist/flag-control-hub-extension-${{ steps.v.outputs.version }}.zip" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body { width: 330px; margin: 0; padding: 14px; font: 13px system-ui, -apple-system, Segoe UI, sans-serif; background: #0f172a; color: #e2e8f0; }
+  h1 { font-size: 15px; margin: 0 0 10px; display: flex; gap: 8px; align-items: center; }
+  h1 span { color: #22c55e; }
+  label { display: block; font-size: 12px; color: #94a3b8; margin: 8px 0 3px; }
+  input[type=text], input[type=password] { width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid #334155; background: #020617; color: #e2e8f0; font: inherit; }
+  button { margin-top: 10px; width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font: inherit; cursor: pointer; }
+  button.primary { background: #1d4ed8; border-color: #1d4ed8; }
+  .status { margin: 6px 0; padding: 8px 10px; border-radius: 6px; background: #020617; font-size: 12px; }
+  .ok { color: #86efac; } .err { color: #fca5a5; }
+  .check { display: flex; gap: 6px; align-items: center; font-size: 12px; color: #cbd5e1; margin-top: 10px; }
+  .muted { color: #94a3b8; font-size: 12px; margin-top: 10px; }
+  .hidden { display: none; }
+  #login, #connected { margin-top: 14px; }
+  label:first-child { margin-top: 0; }
+  .muted { margin-top: 16px; padding-top: 10px; border-top: 1px solid #1e293b; }
+</style>
+</head>
+<body>
+  <h1><span>⚑</span> Flag Control</h1>
+  <div id="status" class="status">…</div>
+
+  <form id="login">
+    <label>Hub address (the host laptop's IP)</label>
+    <input type="text" id="hub" placeholder="192.168.1.23 or http://192.168.1.23:11816" required />
+    <label>Team passphrase</label>
+    <input type="password" id="pass" required />
+    <label>Your nickname</label>
+    <input type="text" id="nick" placeholder="letters, digits, _ or -" required />
+    <label>CTF platform URL</label>
+    <input type="text" id="ctf" placeholder="https://ctf.example.com" />
+    <button class="primary" type="submit">Connect</button>
+  </form>
+
+  <div id="connected" class="hidden">
+    <label class="check"><input type="checkbox" id="everywhere" /> KB tooltip on every site, not only the CTF platform</label>
+    <button id="save">💾 Save this page to the team KB</button>
+    <button id="open">Open the hub</button>
+    <button id="logout">Disconnect</button>
+  </div>
+  <div class="muted">Flags are submitted on the platform with your own account. This extension only records your tries in the team hub and warns before repeats. No AI is used.</div>
+  <script src="popup.js"></script>
+</body>
+</html>

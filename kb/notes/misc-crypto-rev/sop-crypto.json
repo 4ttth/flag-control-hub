@@ -1,0 +1,10 @@
+["Identify the ciphertext: alphabet, length, padding, repeated blocks, given parameters",
+"Classical first: Caesar/ROT, Atbash, Vigenère (find key length with IC/Kasiski), substitution (quipqiup-style), rail fence",
+"Encodings are not encryption: peel base64/32/58/85, hex, URL and decimal layers first",
+"XOR: try single-byte keys; use the known flag prefix as crib for repeating keys",
+"RSA: list n, e, c; check small e, factordb, Fermat (close primes), Wiener (large e), common modulus, shared primes; RsaCtfTool",
+"Hashes: identify (hashid / hash length), then hashcat or john with rockyou and rules",
+"AES/DES: check the mode (ECB repeated blocks, CBC IV reuse, padding oracle, bit flipping)",
+"Read provided source for weak randomness, reused nonces/keys, or math mistakes",
+"Script the attack in Python (pycryptodome, gmpy2, sympy) and keep it in the notes",
+"Put intermediate values (n, keys, IVs) on the Clipboard"]

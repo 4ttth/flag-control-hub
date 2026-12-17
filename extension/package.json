@@ -1,0 +1,26 @@
+{
+  "name": "@4ttth/flag-control-hub-extension",
+  "version": "1.0.0",
+  "description": "Browser extension for Flag Control Hub: records your team's flag attempts on the CTF platform, warns before repeats, and searches the team knowledge base from highlighted text.",
+  "keywords": ["ctf", "ctfd", "browser-extension", "chrome-extension", "manifest-v3", "team"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4ttth/flag-control-hub.git",
+    "directory": "extension"
+  },
+  "homepage": "https://github.com/4ttth/flag-control-hub#browser-extension",
+  "bugs": "https://github.com/4ttth/flag-control-hub/issues",
+  "files": [
+    "manifest.json",
+    "background.js",
+    "content.js",
+    "hook.js",
+    "popup.html",
+    "popup.js",
+    "dist/*.zip",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

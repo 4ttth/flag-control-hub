@@ -1,0 +1,39 @@
+# Flag Control: only the hub's port is published. The toolbox is reachable only from the hub.
+services:
+  hub:
+    build: ./hub
+    image: ctf-hub-hub:latest
+    restart: unless-stopped
+    ports: ["${HUB_PORT:-8080}:8080"]
+    environment:
+      TEAM_PASSPHRASE: ${TEAM_PASSPHRASE:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      DATA_DIR: /data
+      TOOLBOX_URL: http://toolbox:8000
+      TERMINAL_URL: http://toolbox:7681
+      KB_DIR: /kb
+      EXT_DIR: /extension
+    # The knowledge base and the extension are read from the repo folder, so new notes need no rebuild.
+    volumes: ["hubdata:/data", "./kb:/kb:ro", "./kb/notes/research:/kb/notes/research", "./extension:/extension:ro"]
+    shm_size: "1gb"           # headless Chromium for the link archive
+    extra_hosts: ["host.docker.internal:host-gateway"]   # lets the hub reach a CTF running on this machine (localhost)
+    init: true                # reap exited Chromium processes (Node as PID 1 does not)
+    depends_on: [toolbox]
+
+  toolbox:
+    build:
+      context: ./toolbox
+      args:
+        INSTALL_SECLISTS: "${INSTALL_SECLISTS:-true}"
+    image: ctf-hub-toolbox:latest
+    restart: unless-stopped
+    hostname: toolbox
+    environment:
+      FILES_DIR: /data/files
+    volumes: [hubdata:/data]
+    cap_add: [SYS_PTRACE]          # gdb
+    security_opt: ["seccomp:unconfined"]
+
+# Named volume, not a bind mount: SQLite WAL is unreliable on Windows bind mounts.
+volumes:
+  hubdata: {}

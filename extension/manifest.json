@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Flag Control",
+  "version": "1.0.0",
+  "description": "Records your team's flag attempts on the CTF platform into your Flag Control hub, warns before repeats, and searches the team knowledge base from highlighted text.",
+  "permissions": ["storage", "activeTab", "scripting", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Flag Control", "default_popup": "popup.html" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["hook.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_start" }
+  ]
+}

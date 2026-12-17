@@ -1,0 +1,12 @@
+["Read the title and description twice: puns and wordplay are hints",
+"Identify the input: file (run file), encoding (alphabet, length, padding), cipher, puzzle or service",
+"Try CyberChef Magic and the hub's Crypto auto-decode on any odd string",
+"Numbers only: ASCII decimal/octal/hex, T9 keypad, tap code, Polybius, dates or coordinates",
+"Symbols: Morse, Braille, semaphore, pigpen, Baybayin, esoteric languages (brainfuck, ook, whitespace, JSFuck)",
+"Nested archives: script the extraction; try the inner name or the description as the password",
+"QR/barcodes: zbarimg; repair if damaged",
+"Network service: nc to it, read the whole banner, then automate with the pwntools loop template",
+"Jails (python/bash): enumerate what is allowed before trying bypasses (see Jails note)",
+"Trivia: check the exact answer format; search the knowledge base first",
+"Search the knowledge base for distinctive strings",
+"Write every transform you tried in the notes"]
