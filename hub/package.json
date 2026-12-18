@@ -2,6 +2,7 @@
   "name": "ctf-hub",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Self-hosted all-in-one CTF team hub",
   "scripts": {

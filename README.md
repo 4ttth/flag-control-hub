@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/4ttth/flag-control-hub/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/4ttth/flag-control-hub/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/4ttth/flag-control-hub/pkgs/npm/flag-control-hub-extension"><img alt="Extension package" src="https://img.shields.io/badge/extension-GitHub%20Packages-22c55e?logo=github"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-eef1f6"></a>
   <img alt="Docker Compose" src="https://img.shields.io/badge/runs%20on-Docker%20Compose-2496ED?logo=docker&logoColor=white">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-4fd1a5">
   <img alt="Platforms" src="https://img.shields.io/badge/syncs%20with-CTFd%20%C2%B7%20rCTF%20%C2%B7%20GZCTF-338ced">
@@ -33,6 +34,7 @@
 - [Backups and offline installs](#backups-and-offline-installs)
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
+- [License](#license)
 
 ## Why
 
@@ -299,3 +301,7 @@ kb/          Knowledge base notes and research brief
 ## Acknowledgements
 
 Built on [CyberChef](https://github.com/gchq/CyberChef), [Yjs](https://github.com/yjs/yjs), [CodeMirror](https://codemirror.net/), [ttyd](https://github.com/tsl0922/ttyd), [Kali Linux](https://www.kali.org/), [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool), [SecLists](https://github.com/danielmiessler/SecLists) and the [Arcanum](https://github.com/Arcanum-Sec) prompt-injection taxonomy. Knowledge-base notes list their sources at the top of each file.
+
+## License
+
+[MIT](LICENSE). Third-party tools and content keep their own licenses: CyberChef, the tools installed in the toolbox image, the Arcanum taxonomy, and the sources cited in the knowledge-base notes.
